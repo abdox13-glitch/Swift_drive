@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWIFT DRIVE | Auto Parts – Huiles, Filtres & Batteries à Tlemcen</title>
+  <meta name="description" content="SWIFT DRIVE Auto Parts à Tlemcen : huiles moteur, filtres (huile, air, gasoil, clim), batteries et équipements. Vente de pièces et lubrifiants toutes marques. 0562 10 27 54">
+  <meta name="keywords" content="huiles Tlemcen, filtres auto Tlemcen, batteries Tlemcen, pièces auto, lubrifiants, SWIFT DRIVE, auto parts Tlemcen">
+  <meta name="author" content="SWIFT DRIVE Auto Parts">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="SWIFT DRIVE | Auto Parts – Tlemcen">
+  <meta property="og:description" content="Votre trajet, rapide & sûr. Huiles, filtres, batteries et équipements automobiles à Tlemcen.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="SWIFT DRIVE Auto Parts">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0d0d0d;
+      --bordeaux: #2a0a0f;
+      --red: #e10600;
+      --red-hover: #ff1a1a;
+      --white: #ffffff;
+      --gray: #b5b5b5;
+      --dark-card: #161616;
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+      --radius: 10px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+    button, .btn { cursor: pointer; border: none; font-family: var(--font-body); font-weight: 600; transition: var(--transition); }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.4rem;
+    }
+    .section-subtitle {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--red);
+      margin-bottom: 1.75rem;
+      font-weight: 500;
+    }
+    .section-padding { padding: 4.5rem 0; }
+    .text-center { text-align: center; }
+
+    /* HEADER */
+    .header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(13, 13, 13, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(225, 6, 0, 0.2);
+      transition: var(--transition);
+    }
+    .header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; height: 70px;
+    }
+    .logo { display: flex; align-items: center; gap: 0.7rem; }
+    .logo img {
+      width: 48px; height: 48px; object-fit: contain; border-radius: 50%;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-text .brand {
+      font-family: var(--font-title); font-size: 1.1rem; font-weight: 800;
+      font-style: italic; letter-spacing: 0.5px;
+    }
+    .logo-text .brand .swift { color: var(--white); }
+    .logo-text .brand .drive { color: var(--red); }
+    .logo-text .tagline {
+      font-size: 0.5rem; letter-spacing: 1.2px; color: var(--gray);
+      text-transform: uppercase; margin-top: 2px;
+    }
+    .nav { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-links { display: flex; gap: 1.4rem; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--gray); position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px; background: var(--red); transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .btn-call {
+      background: var(--red); color: var(--white); padding: 0.5rem 1.1rem;
+      border-radius: 50px; font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .btn-call:hover { background: var(--red-hover); transform: translateY(-1px); }
+    .lang-switch { display: flex; gap: 0.25rem; font-size: 0.72rem; font-weight: 600; }
+    .lang-switch button {
+      background: transparent; color: var(--gray); padding: 0.28rem 0.45rem;
+      border-radius: 4px; border: 1px solid transparent;
+    }
+    .lang-switch button.active, .lang-switch button:hover {
+      color: var(--white); border-color: var(--red);
+    }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; background: none; padding: 0.4rem;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--white); transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      padding-top: 70px; overflow: hidden;
+      background: linear-gradient(160deg, var(--black) 0%, var(--bordeaux) 45%, var(--black) 100%);
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; right: 0; width: 55%; height: 100%;
+      background: radial-gradient(ellipse at 70% 40%, rgba(225, 6, 0, 0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-pattern {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 100px;
+      background-image:
+        linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      opacity: 0.12;
+      mask-image: linear-gradient(to top, black, transparent);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-logo {
+      width: 140px; height: 140px; margin-bottom: 1.5rem; object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(225, 6, 0, 0.35));
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(225, 6, 0, 0.15); border: 1px solid rgba(225, 6, 0, 0.4);
+      padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.75rem;
+      color: var(--red); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .hero h1 {
+      font-family: var(--font-title); font-size: clamp(2rem, 5.5vw, 3.4rem);
+      font-weight: 800; font-style: italic; line-height: 1.15;
+      margin-bottom: 0.9rem; text-transform: uppercase;
+    }
+    .hero h1 .red { color: var(--red); }
+    .hero-tagline {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem); color: var(--gray);
+      margin-bottom: 1.75rem; max-width: 480px;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; }
+    .btn-primary {
+      background: var(--red); color: var(--white); padding: 0.85rem 1.6rem;
+      border-radius: var(--radius); font-size: 0.95rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .btn-primary:hover {
+      background: var(--red-hover); transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(225, 6, 0, 0.35);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--white); padding: 0.85rem 1.6rem;
+      border-radius: var(--radius); font-size: 0.95rem; font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.25);
+      display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .btn-secondary:hover { border-color: var(--red); color: var(--red); }
+    .hero-phone {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--red); color: var(--white); padding: 0.65rem 1.4rem;
+      border-radius: 50px; font-weight: 600; font-size: 1rem;
+      box-shadow: 0 6px 20px rgba(225, 6, 0, 0.4);
+    }
+    .hero-phone:hover { background: var(--red-hover); transform: scale(1.03); }
+
+    /* PRODUCTS */
+    .products { background: var(--black); position: relative; }
+    .products::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem; margin-top: 2rem;
+    }
+    .product-card {
+      background: var(--dark-card); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius); padding: 1.75rem 1.25rem; text-align: center;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .product-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: var(--red); transform: scaleX(0); transition: transform 0.3s ease;
+    }
+    .product-card:hover {
+      border-color: rgba(225, 6, 0, 0.35); transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+    .product-card:hover::before { transform: scaleX(1); }
+    .product-icon {
+      width: 64px; height: 64px; margin: 0 auto 1.1rem;
+      background: rgba(225, 6, 0, 0.1); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--red); font-size: 1.8rem;
+    }
+    .product-card h3 {
+      font-family: var(--font-title); font-size: 0.9rem;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem;
+    }
+    .product-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.45; }
+
+    /* CONTACT */
+    .contact { background: linear-gradient(180deg, var(--black) 0%, var(--bordeaux) 100%); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2rem;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 0.9rem; }
+    .contact-icon {
+      width: 42px; height: 42px; background: rgba(225, 6, 0, 0.15);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: var(--red); flex-shrink: 0;
+    }
+    .contact-icon svg { width: 20px; height: 20px; }
+    .contact-item h4 {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--gray); margin-bottom: 0.2rem;
+    }
+    .contact-item a, .contact-item p {
+      font-size: 0.95rem; font-weight: 500; color: var(--white);
+    }
+    .contact-item a:hover { color: var(--red); }
+    .hours-box {
+      background: var(--dark-card); border: 1px solid rgba(225, 6, 0, 0.2);
+      border-radius: var(--radius); padding: 1.1rem; margin-top: 0.4rem;
+    }
+    .hours-box p { font-size: 0.9rem; color: var(--gray); }
+    .hours-box strong { color: var(--white); }
+    .contact-form {
+      background: var(--dark-card); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius); padding: 1.75rem;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block; font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--gray); margin-bottom: 0.35rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+      padding: 0.7rem 0.95rem; color: var(--white);
+      font-family: var(--font-body); font-size: 0.9rem; transition: var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--red); background: rgba(225, 6, 0, 0.05);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .map-container {
+      margin-top: 2.25rem; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid rgba(225, 6, 0, 0.2); height: 280px;
+    }
+    .map-container iframe {
+      width: 100%; height: 100%; border: 0; filter: grayscale(25%) contrast(1.05);
+    }
+
+    /* SOCIAL */
+    .social {
+      background: var(--black); padding: 3.5rem 0;
+      border-top: 1px solid rgba(225, 6, 0, 0.12);
+    }
+    .social-buttons {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.75rem;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      background: var(--dark-card); border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.8rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      border-color: var(--red); background: rgba(225, 6, 0, 0.1); transform: translateY(-2px);
+    }
+    .social-btn svg { width: 20px; height: 20px; }
+
+    /* FOOTER */
+    .footer {
+      background: #080808; border-top: 1px solid rgba(225, 6, 0, 0.18);
+      padding: 2.5rem 0 1.25rem;
+    }
+    .footer-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 2rem; margin-bottom: 2rem;
+    }
+    .footer-brand .logo { margin-bottom: 0.75rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--gray); max-width: 260px; }
+    .footer h4 {
+      font-family: var(--font-title); font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 1rem;
+    }
+    .footer-links a {
+      display: block; font-size: 0.85rem; color: var(--gray); margin-bottom: 0.5rem;
+    }
+    .footer-links a:hover { color: var(--red); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.25rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 0.75rem; font-size: 0.8rem; color: var(--gray);
+    }
+
+    /* FLOATING */
+    .float-btns {
+      position: fixed; bottom: 1.4rem; right: 1.4rem;
+      display: flex; flex-direction: column; gap: 0.7rem; z-index: 999;
+    }
+    .float-btn {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4); transition: var(--transition);
+    }
+    .float-btn:hover { transform: scale(1.1); }
+    .float-btn.whatsapp { background: #25D366; color: white; }
+    .float-btn.call { background: var(--red); color: white; }
+    .float-btn svg { width: 24px; height: 24px; }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0; transform: translateY(25px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* RTL */
+    html[dir="rtl"] .nav-links,
+    html[dir="rtl"] .hero-buttons,
+    html[dir="rtl"] .social-buttons { flex-direction: row-reverse; }
+    html[dir="rtl"] .contact-item,
+    html[dir="rtl"] .logo { flex-direction: row-reverse; }
+    html[dir="rtl"] .float-btns { right: auto; left: 1.4rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        background: rgba(13,13,13,0.98); flex-direction: column;
+        padding: 1.4rem; gap: 0.9rem; border-bottom: 1px solid rgba(225,6,0,0.3);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .btn-call { display: none; }
+      .header-inner { height: 64px; }
+      .hero { padding-top: 64px; min-height: 92vh; }
+      .section-padding { padding: 3.25rem 0; }
+      .logo-text .tagline { display: none; }
+      .hero-logo { width: 110px; height: 110px; }
+    }
+    @media (max-width: 480px) {
+      .hero-buttons { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .float-btns { bottom: 1rem; right: 1rem; }
+      .float-btn { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#accueil" class="logo" aria-label="SWIFT DRIVE Accueil">
+        <img src="logo.png" alt="SWIFT DRIVE Logo" width="48" height="48">
+        <div class="logo-text">
+          <span class="brand"><span class="swift">SWIFT</span> <span class="drive">DRIVE</span></span>
+          <span class="tagline">VOTRE TRAJET, RAPIDE & SÛR</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#accueil" data-i18n="nav_home">Accueil</a></li>
+          <li><a href="#produits" data-i18n="nav_products">Produits</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch">
+          <button type="button" class="active" id="langFR" onclick="setLang('fr')">FR</button>
+          <button type="button" id="langAR" onclick="setLang('ar')">AR</button>
+        </div>
+        <a href="tel:+213562102754" class="btn-call">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span data-i18n="btn_call">Appeler</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="accueil">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="hero-content fade-up">
+        <img src="logo.png" alt="SWIFT DRIVE" class="hero-logo">
+        <div class="hero-badge">
+          <span data-i18n="hero_badge">Auto Parts · Tlemcen</span>
+        </div>
+        <h1>
+          <span data-i18n="hero_title1">Votre trajet,</span><br>
+          <span class="red" data-i18n="hero_title2">rapide & sûr</span>
+        </h1>
+        <p class="hero-tagline" data-i18n="hero_tagline">
+          Huiles, filtres, batteries et équipements automobiles. Qualité & disponibilité à Tlemcen.
+        </p>
+        <div class="hero-buttons">
+          <a href="tel:+213562102754" class="btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <span data-i18n="btn_call_us">Appelez-nous</span>
+          </a>
+          <a href="https://maps.app.goo.gl/8cdjyLbEPy7ync9y8?g_st=is" target="_blank" rel="noopener" class="btn-secondary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span data-i18n="btn_route">Itinéraire</span>
+          </a>
+        </div>
+        <a href="tel:+213562102754" class="hero-phone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          0562 10 27 54
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="products section-padding" id="produits">
+    <div class="container">
+      <div class="text-center fade-up">
+        <p class="section-subtitle" data-i18n="products_sub">Ce que nous proposons</p>
+        <h2 class="section-title" data-i18n="products_title">Nos Produits</h2>
+      </div>
+      <div class="products-grid">
+        <div class="product-card fade-up">
+          <div class="product-icon">🛢️</div>
+          <h3 data-i18n="prod1">Huile moteur</h3>
+          <p data-i18n="prod1_desc">Huiles minérales, semi-synthétiques et synthétiques – toutes viscosités</p>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-icon">🔧</div>
+          <h3 data-i18n="prod2">Filtre à huile</h3>
+          <p data-i18n="prod2_desc">Filtres de qualité pour toutes marques de véhicules</p>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-icon">💨</div>
+          <h3 data-i18n="prod3">Filtre à air</h3>
+          <p data-i18n="prod3_desc">Filtres à air pour un moteur qui respire mieux</p>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-icon">⛽</div>
+          <h3 data-i18n="prod4">Filtre à gasoil</h3>
+          <p data-i18n="prod4_desc">Protection du système d'injection diesel</p>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-icon">❄️</div>
+          <h3 data-i18n="prod5">Filtre à clim</h3>
+          <p data-i18n="prod5_desc">Filtres d'habitacle pour un air propre en cabine</p>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-icon">🔋</div>
+          <h3 data-i18n="prod6">Batteries</h3>
+          <p data-i18n="prod6_desc">Batteries neuves, test et conseils sur place</p>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-icon">💧</div>
+          <h3 data-i18n="prod7">Liquide de refroidissement</h3>
+          <p data-i18n="prod7_desc">Eau de refroidissement et antigel toutes marques</p>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-icon">🛠️</div>
+          <h3 data-i18n="prod8">Équipement</h3>
+          <p data-i18n="prod8_desc">Outils et équipements pour l'entretien auto</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section-padding" id="contact">
+    <div class="container">
+      <div class="text-center fade-up">
+        <p class="section-subtitle" data-i18n="contact_sub">Restons en contact</p>
+        <h2 class="section-title" data-i18n="contact_title">Contact</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="contact_phone">Téléphone / WhatsApp</h4>
+              <a href="tel:+213562102754">0562 10 27 54</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="contact_email">Email</h4>
+              <a href="mailto:swiftdrive13@gmail.com">swiftdrive13@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <h4 data-i18n="contact_address">Adresse</h4>
+              <p>Tlemcen 13000, Algérie<br>Plus Code : VPJ3+PR8</p>
+            </div>
+          </div>
+          <div class="hours-box">
+            <h4 style="margin-bottom:0.4rem;color:var(--gray);font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;" data-i18n="contact_hours">Horaires</h4>
+            <p><strong data-i18n="hours_days">Tous les jours</strong> : <span data-i18n="hours_time">08h00 – 18h00</span></p>
+          </div>
+        </div>
+        <form class="contact-form fade-up" id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name" data-i18n="form_name">Nom</label>
+            <input type="text" id="name" name="name" required placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label for="phone" data-i18n="form_phone">Téléphone</label>
+            <input type="tel" id="phone" name="phone" required placeholder="06 XX XX XX XX">
+          </div>
+          <div class="form-group">
+            <label for="message" data-i18n="form_message">Message</label>
+            <textarea id="message" name="message" required placeholder="Quel produit recherchez-vous ?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;" data-i18n="form_submit">Envoyer</button>
+        </form>
+      </div>
+      <div class="map-container fade-up">
+        <iframe src="https://maps.google.com/maps?q=VPJ3%2BPR8+Tlemcen&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SWIFT DRIVE – Tlemcen"></iframe>
+      </div>
+      <p class="text-center" style="margin-top:0.9rem;">
+        <a href="https://maps.app.goo.gl/8cdjyLbEPy7ync9y8?g_st=is" target="_blank" rel="noopener" style="color:var(--red);font-size:0.88rem;" data-i18n="open_maps">Ouvrir dans Google Maps →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="social" id="reseaux">
+    <div class="container text-center">
+      <p class="section-subtitle fade-up" data-i18n="social_sub">Restez connectés</p>
+      <h2 class="section-title fade-up" data-i18n="social_title">Suivez-nous</h2>
+      <div class="social-buttons fade-up">
+        <a href="https://www.instagram.com/swiftdrive.13" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61596884172558" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.tiktok.com/@swift.drive13" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.83 2.83 0 01-2.83 2.83 2.83 2.83 0 01-2.83-2.83 2.83 2.83 0 012.83-2.83c.28 0 .54.04.79.1v-3.5a6.26 6.26 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.7a8.16 8.16 0 004.77 1.52V6.74a4.84 4.84 0 01-1.46-.05z"/></svg>
+          TikTok
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#accueil" class="logo">
+            <img src="logo.png" alt="SWIFT DRIVE" width="40" height="40" style="width:40px;height:40px;border-radius:50%;">
+            <div class="logo-text">
+              <span class="brand"><span class="swift">SWIFT</span> <span class="drive">DRIVE</span></span>
+            </div>
+          </a>
+          <p data-i18n="footer_desc">Huiles, filtres, batteries et équipements auto à Tlemcen.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_links">Liens</h4>
+          <div class="footer-links">
+            <a href="#produits" data-i18n="nav_products">Produits</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="footer_contact">Contact</h4>
+          <div class="footer-links">
+            <a href="tel:+213562102754">0562 10 27 54</a>
+            <a href="mailto:swiftdrive13@gmail.com">swiftdrive13@gmail.com</a>
+            <a href="https://maps.app.goo.gl/8cdjyLbEPy7ync9y8?g_st=is" target="_blank" rel="noopener">Tlemcen 13000</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> SWIFT DRIVE. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
+        <p data-i18n="footer_slogan">Votre trajet, rapide & sûr</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="float-btns">
+    <a href="https://wa.me/213562102754" target="_blank" rel="noopener" class="float-btn whatsapp" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <a href="tel:+213562102754" class="float-btn call" aria-label="Appeler">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 90) current = section.getAttribute('id');
+      });
+      navLinks.querySelectorAll('a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert(currentLang === 'ar'
+        ? 'شكراً ' + name + '! سنتواصل معك قريباً.'
+        : 'Merci ' + name + ' ! Nous vous recontacterons bientôt.');
+      e.target.reset();
+    }
+    const translations = {
+      fr: {
+        nav_home: 'Accueil', nav_products: 'Produits', nav_contact: 'Contact', btn_call: 'Appeler',
+        hero_badge: 'Auto Parts · Tlemcen', hero_title1: 'Votre trajet,', hero_title2: 'rapide & sûr',
+        hero_tagline: 'Huiles, filtres, batteries et équipements automobiles. Qualité & disponibilité à Tlemcen.',
+        btn_call_us: 'Appelez-nous', btn_route: 'Itinéraire',
+        products_sub: 'Ce que nous proposons', products_title: 'Nos Produits',
+        prod1: 'Huile moteur', prod1_desc: 'Huiles minérales, semi-synthétiques et synthétiques – toutes viscosités',
+        prod2: 'Filtre à huile', prod2_desc: 'Filtres de qualité pour toutes marques de véhicules',
+        prod3: 'Filtre à air', prod3_desc: 'Filtres à air pour un moteur qui respire mieux',
+        prod4: 'Filtre à gasoil', prod4_desc: 'Protection du système d\'injection diesel',
+        prod5: 'Filtre à clim', prod5_desc: 'Filtres d\'habitacle pour un air propre en cabine',
+        prod6: 'Batteries', prod6_desc: 'Batteries neuves, test et conseils sur place',
+        prod7: 'Liquide de refroidissement', prod7_desc: 'Eau de refroidissement et antigel toutes marques',
+        prod8: 'Équipement', prod8_desc: 'Outils et équipements pour l\'entretien auto',
+        contact_sub: 'Restons en contact', contact_title: 'Contact',
+        contact_phone: 'Téléphone / WhatsApp', contact_email: 'Email', contact_address: 'Adresse',
+        contact_hours: 'Horaires', hours_days: 'Tous les jours', hours_time: '08h00 – 18h00',
+        form_name: 'Nom', form_phone: 'Téléphone', form_message: 'Message', form_submit: 'Envoyer',
+        open_maps: 'Ouvrir dans Google Maps →', social_sub: 'Restez connectés', social_title: 'Suivez-nous',
+        footer_desc: 'Huiles, filtres, batteries et équipements auto à Tlemcen.',
+        footer_links: 'Liens', footer_contact: 'Contact', footer_rights: 'Tous droits réservés.',
+        footer_slogan: 'Votre trajet, rapide & sûr'
+      },
+      ar: {
+        nav_home: 'الرئيسية', nav_products: 'المنتجات', nav_contact: 'اتصل بنا', btn_call: 'اتصل',
+        hero_badge: 'قطع غيار · تلمسان', hero_title1: 'رحلتك،', hero_title2: 'سريعة وآمنة',
+        hero_tagline: 'زيوت، فلاتر، بطاريات ومعدات السيارات. جودة وتوفر في تلمسان.',
+        btn_call_us: 'اتصل بنا', btn_route: 'الاتجاهات',
+        products_sub: 'ما نقدمه', products_title: 'منتجاتنا',
+        prod1: 'زيت المحرك', prod1_desc: 'زيوت معدنية وشبه اصطناعية واصطناعية – جميع اللزوجات',
+        prod2: 'فلتر الزيت', prod2_desc: 'فلاتر عالية الجودة لجميع العلامات',
+        prod3: 'فلتر الهواء', prod3_desc: 'فلاتر هواء لمحرك يتنفس أفضل',
+        prod4: 'فلتر الديزل', prod4_desc: 'حماية نظام الحقن للديزل',
+        prod5: 'فلتر التكييف', prod5_desc: 'فلاتر المقصورة لهواء نظيف داخل السيارة',
+        prod6: 'البطاريات', prod6_desc: 'بطاريات جديدة، اختبار ونصائح في المكان',
+        prod7: 'سائل التبريد', prod7_desc: 'ماء التبريد ومضاد التجمد لجميع العلامات',
+        prod8: 'المعدات', prod8_desc: 'أدوات ومعدات لصيانة السيارات',
+        contact_sub: 'ابقَ على تواصل', contact_title: 'اتصل بنا',
+        contact_phone: 'الهاتف / واتساب', contact_email: 'البريد الإلكتروني', contact_address: 'العنوان',
+        contact_hours: 'أوقات العمل', hours_days: 'كل يوم', hours_time: '08:00 – 18:00',
+        form_name: 'الاسم', form_phone: 'الهاتف', form_message: 'الرسالة', form_submit: 'إرسال',
+        open_maps: 'فتح في خرائط جوجل ←', social_sub: 'ابقَ على اتصال', social_title: 'تابعنا',
+        footer_desc: 'زيوت، فلاتر، بطاريات ومعدات السيارات في تلمسان.',
+        footer_links: 'روابط', footer_contact: 'اتصل بنا', footer_rights: 'جميع الحقوق محفوظة.',
+        footer_slogan: 'رحلتك، سريعة وآمنة'
+      }
+    };
+    let currentLang = 'fr';
+    function setLang(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langFR').classList.toggle('active', lang === 'fr');
+      document.getElementById('langAR').classList.toggle('active', lang === 'ar');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      if (lang === 'ar') {
+        document.getElementById('name').placeholder = 'اسمك';
+        document.getElementById('phone').placeholder = '06 XX XX XX XX';
+        document.getElementById('message').placeholder = 'أي منتج تبحث عنه؟';
+      } else {
+        document.getElementById('name').placeholder = 'Votre nom';
+        document.getElementById('phone').placeholder = '06 XX XX XX XX';
+        document.getElementById('message').placeholder = 'Quel produit recherchez-vous ?';
+      }
+    }
+  </script>
+</body>
+</html>
